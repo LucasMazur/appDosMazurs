@@ -264,9 +264,6 @@ class FamilyCompetitionDb(context: Context) :
      */
     fun getLeaderboard(tournamentId: String? = null): List<LeaderboardEntry> {
         val standings = mutableListOf<LeaderboardEntry>()
-        val tournamentFilter = if (tournamentId == null) "" else " AND s.tournament_id = ?"
-        val args = if (tournamentId == null) emptyArray() else arrayOf(tournamentId)
-
         val sql = """
             SELECT
                 m.id AS member_id,
