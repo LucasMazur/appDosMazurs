@@ -32,6 +32,8 @@ class GarageActivity : AppCompatActivity() {
     private lateinit var nameInput:EditText
     private lateinit var colorSpinner:Spinner
     private lateinit var photosText:TextView
+    private lateinit var carAdapter:ArrayAdapter<String>
+    private val carItems=mutableListOf<String>()
     private val photoUris=mutableListOf<String>()
     private val palette=listOf("Vermelho","Azul","Verde","Amarelo","Laranja","Roxo","Branco","Preto","Outra")
     private val pickPhotos=2
@@ -57,6 +59,12 @@ class GarageActivity : AppCompatActivity() {
         }
         val save=Button(this).apply { text="SALVAR CARRINHO" }
         root.addView(save)
+        root.addView(label("CARRINHOS CADASTRADOS"))
+        val list=ListView(this)
+        root.addView(list,LinearLayout.LayoutParams(-1,0,1f))
+        carItems.addAll(db.getCars())
+        carAdapter=ArrayAdapter(this,android.R.layout.simple_list_item_1,carItems)
+        list.adapter=carAdapter
         save.setOnClickListener {
             val name=nameInput.text.toString().trim()
             if(name.isEmpty()) { nameInput.error="Informe um nome"; return@setOnClickListener }
@@ -66,16 +74,12 @@ class GarageActivity : AppCompatActivity() {
             refreshList()
             Toast.makeText(this,"Carrinho cadastrado!",Toast.LENGTH_SHORT).show()
         }
-        root.addView(label("CARRINHOS CADASTRADOS"))
-        val list=ListView(this)
-        root.addView(list,LinearLayout.LayoutParams(-1,0,1f))
-        list.adapter=ArrayAdapter(this,android.R.layout.simple_list_item_1,db.getCars())
         setContentView(root)
-        save.tag=list
     }
     private fun refreshList() {
-        val list=findViewById<ListView>(android.R.id.list)
-        // The list is attached dynamically; refresh via the saved view reference below.
+        carItems.clear()
+        carItems.addAll(db.getCars())
+        carAdapter.notifyDataSetChanged()
     }
     override fun onActivityResult(requestCode:Int,resultCode:Int,data:Intent?) {
         super.onActivityResult(requestCode,resultCode,data)
