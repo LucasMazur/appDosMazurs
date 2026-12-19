@@ -274,7 +274,7 @@ class FamilyCompetitionDb(context: Context) :
             FROM family_members m
             INNER JOIN participant_results r ON r.family_member_id = m.id
             INNER JOIN game_sessions s ON s.id = r.session_id
-            WHERE s.status = ?$tournamentFilter
+            WHERE s.status = ?${if (tournamentId == null) "" else " AND s.tournament_id = ?"}
             GROUP BY m.id, m.display_name
             ORDER BY total_points DESC, wins DESC, games_played DESC, member_name COLLATE NOCASE ASC
         """.trimIndent()
