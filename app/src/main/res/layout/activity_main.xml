@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:background="#090B10" android:padding="12dp">
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="RC LAP TIMER  •  BMTD" android:textColor="#FFFFFF" android:textStyle="bold"
+        android:textSize="20sp" android:gravity="center" android:padding="8dp"/>
+    <TextView android:id="@+id/status" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="Câmera: aguardando permissão" android:textColor="#AAB2C0" android:gravity="center" android:padding="4dp"/>
+    <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+        <androidx.camera.view.PreviewView android:id="@+id/preview" android:layout_width="match_parent"
+            android:layout_height="match_parent"/>
+        <View android:layout_width="match_parent" android:layout_height="2dp" android:layout_gravity="center"
+            android:background="#FFFF5A36"/>
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="LINHA DE DETECÇÃO" android:textColor="#FFFF5A36" android:textSize="11sp"
+            android:background="#99090B10" android:padding="4dp" android:layout_gravity="center_horizontal|center_vertical"/>
+    </FrameLayout>
+    <TextView android:id="@+id/currentLap" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="PRONTO PARA INICIAR" android:textColor="#FF5A36" android:textSize="27sp"
+        android:textStyle="bold" android:gravity="center" android:padding="8dp"/>
+    <TextView android:id="@+id/lastLap" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="Última volta: —   |   Melhor: —" android:textColor="#FFFFFF" android:textSize="16sp" android:gravity="center" android:padding="4dp"/>
+    <Spinner android:id="@+id/colorSpinner" android:layout_width="match_parent" android:layout_height="48dp"/>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+        <Button android:id="@+id/startButton" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="INICIAR"/>
+        <Button android:id="@+id/resetButton" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="ZERAR"/>
+    </LinearLayout>
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="HISTÓRICO DE VOLTAS" android:textColor="#AAB2C0" android:textStyle="bold" android:paddingTop="6dp"/>
+    <ListView android:id="@+id/lapList" android:layout_width="match_parent" android:layout_height="130dp" android:divider="#242A35" android:dividerHeight="1dp"/>
+</LinearLayout>
