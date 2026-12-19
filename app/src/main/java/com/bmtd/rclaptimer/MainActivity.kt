@@ -81,7 +81,13 @@ class MainActivity : AppCompatActivity() {
         else ActivityCompat.requestPermissions(this, arrayOf(Manifest.permission.CAMERA), 41)
     }
 
-    override fun onResume() {\n        super.onResume()\n        // Refresh the reference-photo set after returning from the garage.\n        if (::visualMatcher.isInitialized) visualMatcher = CarVisualMatcher(this, GarageDb(this))\n    }\n\n    private fun startCamera() {
+    override fun onResume() {
+        super.onResume()
+        // Refresh the reference-photo set after returning from the garage.
+        if (::visualMatcher.isInitialized) visualMatcher = CarVisualMatcher(this, GarageDb(this))
+    }
+
+    private fun startCamera() {
         val cameraProviderFuture = ProcessCameraProvider.getInstance(this)
         cameraProviderFuture.addListener({
             val provider = cameraProviderFuture.get()
