@@ -50,6 +50,9 @@ class MainActivity : AppCompatActivity() {
         findViewById<Button>(R.id.garageButton).setOnClickListener {
             startActivity(Intent(this, GarageActivity::class.java))
         }
+        findViewById<Button>(R.id.familyMembersButton).setOnClickListener {
+            startActivity(Intent(this, FamilyMembersActivity::class.java))
+        }
         adapter = ArrayAdapter(this, android.R.layout.simple_list_item_1, laps)
         lapList.adapter = adapter
 
