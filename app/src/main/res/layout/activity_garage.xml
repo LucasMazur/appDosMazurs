@@ -5,7 +5,7 @@
  <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="GARAGEM • CADASTRO VISUAL"
  android:textColor="#FFFFFF" android:textSize="20sp" android:textStyle="bold" android:padding="8dp"/>
  <EditText android:id="@+id/carName" android:layout_width="match_parent" android:layout_height="wrap_content"
- android:hint="Nome do carrinho" android:textColor="#FFFFFF" android:hintTextColor="#AAB2C0"/>
+ android:hint="Nome do carrinho" android:textColor="#FFFFFF" android:textColorHint="#AAB2C0"/>
  <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Cor destaque" android:textColor="#FFFFFF" android:paddingTop="12dp"/>
  <Spinner android:id="@+id/carColor" android:layout_width="match_parent" android:layout_height="48dp"/>
  <Button android:id="@+id/addPhotos" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="ADICIONAR FOTOS"/>
