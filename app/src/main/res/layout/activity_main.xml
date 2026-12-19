@@ -3,7 +3,7 @@
     android:layout_width="match_parent" android:layout_height="match_parent"
     android:orientation="vertical" android:background="#090B10" android:padding="12dp">
     <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:text="RC LAP TIMER  •  BMTD" android:textColor="#FFFFFF" android:textStyle="bold"
+        android:text="APP DOS MAZURS  •  BMTD" android:textColor="#FFFFFF" android:textStyle="bold"
         android:textSize="20sp" android:gravity="center" android:padding="8dp"/>
     <TextView android:id="@+id/status" android:layout_width="match_parent" android:layout_height="wrap_content"
         android:text="Câmera: aguardando permissão" android:textColor="#AAB2C0" android:gravity="center" android:padding="4dp"/>
@@ -18,6 +18,7 @@
     <TextView android:id="@+id/lastLap" android:layout_width="match_parent" android:layout_height="wrap_content"
         android:text="Última volta: —   |   Melhor: —" android:textColor="#FFFFFF" android:textSize="16sp" android:gravity="center" android:padding="4dp"/>
     <Button android:id="@+id/garageButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="GARAGEM • CADASTRO DE CARRINHOS"/>
+    <Button android:id="@+id/familyMembersButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="FAMÍLIA • CADASTRO DE PARTICIPANTES"/>
     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
         <Button android:id="@+id/startButton" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="INICIAR"/>
         <Button android:id="@+id/resetButton" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="ZERAR"/>
