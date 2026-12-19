@@ -1,7 +1,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <uses-permission android:name="android.permission.CAMERA"/>
     <uses-feature android:name="android.hardware.camera" android:required="true"/>
-    <application android:theme="@style/AppTheme" android:label="RC Lap Timer" android:allowBackup="true">
+    <application android:theme="@style/AppTheme" android:label="APP DOS MAZURS" android:allowBackup="true">
+        <activity android:name=".FamilyMembersActivity" android:screenOrientation="portrait" android:exported="false"/>
         <activity android:name=".GarageActivity" android:screenOrientation="portrait" android:exported="false"/>
         <activity android:name=".MainActivity" android:screenOrientation="portrait" android:exported="true">
             <intent-filter>
