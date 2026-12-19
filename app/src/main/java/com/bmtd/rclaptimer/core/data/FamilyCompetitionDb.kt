@@ -8,6 +8,7 @@ import com.bmtd.rclaptimer.core.model.FamilyMember
 import com.bmtd.rclaptimer.core.model.GameCategory
 import com.bmtd.rclaptimer.core.model.GameDefinition
 import com.bmtd.rclaptimer.core.model.GameSession
+import com.bmtd.rclaptimer.core.model.LeaderboardEntry
 import com.bmtd.rclaptimer.core.model.ParticipantResult
 import com.bmtd.rclaptimer.core.model.ScoringDefinition
 import com.bmtd.rclaptimer.core.model.SessionStatus
@@ -254,6 +255,51 @@ class FamilyCompetitionDb(context: Context) :
             }
         }
         return results
+    }
+
+
+    /**
+     * Returns standings for completed sessions only.
+     * Pass tournamentId to calculate a trip-specific table; null calculates all-time standings.
+     */
+    fun getLeaderboard(tournamentId: String? = null): List<LeaderboardEntry> {
+        val standings = mutableListOf<LeaderboardEntry>()
+        val tournamentFilter = if (tournamentId == null) "" else " AND s.tournament_id = ?"
+        val args = if (tournamentId == null) emptyArray() else arrayOf(tournamentId)
+
+        val sql = """
+            SELECT
+                m.id AS member_id,
+                m.display_name AS member_name,
+                COALESCE(SUM(r.points_awarded), 0) AS total_points,
+                COUNT(DISTINCT s.id) AS games_played,
+                COALESCE(SUM(CASE WHEN r.is_winner = 1 THEN 1 ELSE 0 END), 0) AS wins
+            FROM family_members m
+            INNER JOIN participant_results r ON r.family_member_id = m.id
+            INNER JOIN game_sessions s ON s.id = r.session_id
+            WHERE s.status = ?$tournamentFilter
+            GROUP BY m.id, m.display_name
+            ORDER BY total_points DESC, wins DESC, games_played DESC, member_name COLLATE NOCASE ASC
+        """.trimIndent()
+
+        val queryArgs = if (tournamentId == null) {
+            arrayOf(SessionStatus.COMPLETED.name)
+        } else {
+            arrayOf(SessionStatus.COMPLETED.name, tournamentId)
+        }
+
+        readableDatabase.rawQuery(sql, queryArgs).use { cursor ->
+            while (cursor.moveToNext()) {
+                standings += LeaderboardEntry(
+                    familyMemberId = cursor.getString(cursor.getColumnIndexOrThrow("member_id")),
+                    displayName = cursor.getString(cursor.getColumnIndexOrThrow("member_name")),
+                    totalPoints = cursor.getInt(cursor.getColumnIndexOrThrow("total_points")),
+                    gamesPlayed = cursor.getInt(cursor.getColumnIndexOrThrow("games_played")),
+                    wins = cursor.getInt(cursor.getColumnIndexOrThrow("wins"))
+                )
+            }
+        }
+        return standings
     }
 
     /** Marks a session completed and records its finish timestamp atomically. */
