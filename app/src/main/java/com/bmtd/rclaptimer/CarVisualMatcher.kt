@@ -5,7 +5,6 @@ import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.net.Uri
 import androidx.camera.core.ImageProxy
-import java.nio.ByteBuffer
 import kotlin.math.abs
 
 /**
@@ -58,7 +57,7 @@ class CarVisualMatcher(context: Context, db: GarageDb) {
             while (cursor.moveToNext()) {
                 val name = cursor.getString(0)
                 val color = cursor.getString(1)
-                val uris = cursor.getString(2).split("\\n").filter { it.isNotBlank() }
+                val uris = cursor.getString(2).split("\n").filter { it.isNotBlank() }
                 for (uriString in uris) {
                     try {
                         resolver.openInputStream(Uri.parse(uriString))?.use { stream ->
