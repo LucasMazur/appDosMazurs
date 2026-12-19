@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+ android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical"
+ android:padding="20dp" android:background="#090B10">
+ <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="GARAGEM • CADASTRO VISUAL"
+ android:textColor="#FFFFFF" android:textSize="20sp" android:textStyle="bold" android:padding="8dp"/>
+ <EditText android:id="@+id/carName" android:layout_width="match_parent" android:layout_height="wrap_content"
+ android:hint="Nome do carrinho" android:textColor="#FFFFFF" android:hintTextColor="#AAB2C0"/>
+ <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Cor destaque" android:textColor="#FFFFFF" android:paddingTop="12dp"/>
+ <Spinner android:id="@+id/carColor" android:layout_width="match_parent" android:layout_height="48dp"/>
+ <Button android:id="@+id/addPhotos" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="ADICIONAR FOTOS"/>
+ <TextView android:id="@+id/photosCount" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Nenhuma foto selecionada" android:textColor="#AAB2C0"/>
+ <Button android:id="@+id/saveCar" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="SALVAR CARRINHO"/>
+ <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="CARRINHOS CADASTRADOS" android:textColor="#FFFFFF" android:textStyle="bold" android:paddingTop="12dp"/>
+ <ListView android:id="@+id/carList" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"/>
+</LinearLayout>
